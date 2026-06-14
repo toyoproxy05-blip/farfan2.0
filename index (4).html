@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaza Empresa Finanzas Básicas | Tu Guía Bancaria desde Cero</title>
+<meta name="description" content="Entiende el sistema bancario desde cero. Guías sobre cuentas, tarjetas, crédito, fraudes y pagos digitales para jóvenes venezolanos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:     #0A0F1E;
+  --ink-mid: #1C2340;
+  --slate:   #3D4F7C;
+  --sky:     #4A80D4;
+  --mint:    #00BFA5;
+  --mint-light: #E0F7F4;
+  --cream:   #FAFAF8;
+  --white:   #FFFFFF;
+  --line:    #E8EAF0;
+  --muted:   #6B7594;
+  --f-head:  'Fraunces', Georgia, serif;
+  --f-body:  'Space Grotesk', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--ink);color:rgba(255,255,255,0.6);font-size:0.72rem;text-align:center;padding:8px 24px;letter-spacing:0.06em}
+.topbar span{color:var(--mint)}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;padding:0 32px}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:34px;height:34px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--mint);font-size:1rem;font-weight:700;font-family:var(--f-body)}
+.logo-text{font-family:var(--f-head);font-size:1rem;color:var(--ink);line-height:1.2}
+.logo-text small{display:block;font-family:var(--f-body);font-size:0.65rem;color:var(--muted);font-weight:400;letter-spacing:0.08em;text-transform:uppercase}
+.nav-menu{display:flex;gap:2px;list-style:none}
+.nav-menu a{font-size:0.8rem;font-weight:500;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all 0.15s}
+.nav-menu a:hover{color:var(--ink);background:var(--cream)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-search-wrap{display:flex;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:5px 12px;gap:8px}
+.nav-search-wrap input{background:none;border:none;outline:none;font-family:var(--f-body);font-size:0.8rem;color:var(--ink);width:140px}
+.nav-search-wrap input::placeholder{color:var(--muted)}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+
+/* ── HERO — completely different: split layout with large typographic statement ── */
+.hero{background:var(--white);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1140px;margin:0 auto;padding:80px 32px 64px;display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center}
+.hero-left{}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--mint);margin-bottom:24px}
+.hero-kicker::before{content:'';display:block;width:24px;height:2px;background:var(--mint)}
+.hero h1{font-family:var(--f-head);font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;color:var(--ink);margin-bottom:24px;font-weight:700}
+.hero h1 i{font-style:italic;color:var(--slate)}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:440px;line-height:1.75;margin-bottom:36px}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--ink);color:var(--white);font-family:var(--f-body);font-weight:600;font-size:0.88rem;padding:12px 24px;border-radius:8px;text-decoration:none;transition:background 0.2s}
+.btn-primary:hover{background:var(--ink-mid)}
+.btn-ghost{color:var(--slate);font-size:0.85rem;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:6px}
+.btn-ghost:hover{color:var(--ink)}
+.hero-right{}
+.hero-card-stack{display:flex;flex-direction:column;gap:12px}
+.hcard{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.hcard:hover{border-color:var(--mint);transform:translateX(4px)}
+.hcard-icon{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.hcard-text strong{display:block;font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.hcard-text span{font-size:0.75rem;color:var(--muted)}
+.hcard-arrow{margin-left:auto;color:var(--muted);font-size:1rem}
+
+/* ── TICKER ── */
+.ticker{background:var(--ink);padding:12px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.08)}
+.ticker-inner{display:flex;gap:48px;white-space:nowrap;animation:tick 28s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-size:0.75rem;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:0.04em;display:flex;align-items:center;gap:8px}
+.ticker-item em{color:var(--mint);font-style:normal}
+
+/* ── ARTICLES ── */
+.articles-wrap{max-width:1140px;margin:0 auto;padding:64px 32px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.section-head h2{font-family:var(--f-head);font-size:1.6rem;color:var(--ink)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px}
+.ftag{font-size:0.75rem;font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid var(--line);background:var(--white);color:var(--muted);cursor:pointer;transition:all 0.15s;font-family:var(--f-body)}
+.ftag.on,.ftag:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+/* Magazine-style grid — NOT a uniform card grid */
+.mag-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.mag-grid .art-a{grid-column:span 5}
+.mag-grid .art-b{grid-column:span 4}
+.mag-grid .art-c{grid-column:span 3}
+.mag-grid .art-sm{grid-column:span 4}
+
+.art-tile{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:box-shadow 0.2s,transform 0.2s;height:100%}
+.art-tile:hover{box-shadow:0 8px 32px rgba(10,15,30,0.1);transform:translateY(-3px)}
+.art-thumb{display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.art-thumb.tall{height:180px}
+.art-thumb.mid{height:130px}
+.art-thumb.short{height:100px}
+.art-body{padding:18px}
+.art-cat{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;display:inline-block}
+.art-tile h3{font-family:var(--f-head);font-size:1rem;line-height:1.35;color:var(--ink);margin-bottom:8px;font-weight:700}
+.art-tile.art-a h3{font-size:1.2rem}
+.art-tile p{font-size:0.8rem;color:var(--muted);line-height:1.6}
+.art-read{font-size:0.75rem;font-weight:600;color:var(--sky);margin-top:12px;display:inline-flex;align-items:center;gap:4px}
+
+.c-cuentas{background:#EBF1FC;color:#1648A0}
+.c-tarjetas{background:#FEF3C7;color:#92400E}
+.c-credito{background:#D1FAE5;color:#065F46}
+.c-seguridad{background:#FEE2E2;color:#991B1B}
+.c-pagos{background:#EDE9FE;color:#5B21B6}
+.c-conceptos{background:#CFFAFE;color:#164E63}
+
+/* ── ARTICLE READER ── */
+#reader{display:none;position:fixed;inset:0;z-index:200;background:var(--cream);overflow-y:auto}
+.reader-bar{background:var(--white);border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:201}
+.back-btn{background:none;border:none;cursor:pointer;font-family:var(--f-body);font-size:0.85rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:6px}
+.back-btn:hover{color:var(--ink)}
+.reader-body{max-width:700px;margin:0 auto;padding:56px 32px 100px}
+.reader-cat{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;display:inline-block;padding:4px 12px;border-radius:12px}
+.reader-body h1{font-family:var(--f-head);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;color:var(--ink);margin-bottom:16px}
+.reader-meta{font-size:0.77rem;color:var(--muted);padding-bottom:20px;margin-bottom:32px;border-bottom:2px solid var(--mint)}
+.reader-body .body h2{font-family:var(--f-head);font-size:1.3rem;color:var(--ink-mid);margin:36px 0 12px;font-weight:700}
+.reader-body .body h3{font-size:1rem;font-weight:600;color:var(--ink);margin:22px 0 8px}
+.reader-body .body p{color:var(--muted);margin-bottom:16px;line-height:1.82;font-size:0.97rem}
+.reader-body .body ul,.reader-body .body ol{padding-left:22px;margin-bottom:16px}
+.reader-body .body li{color:var(--muted);margin-bottom:8px;line-height:1.7;font-size:0.97rem}
+.reader-body .body strong{color:var(--ink)}
+.note{background:var(--mint-light);border-left:3px solid var(--mint);padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0}
+.note p{margin:0;color:#00695C;font-size:0.92rem}
+.caution{background:#FFF8E1;border-left:3px solid #F59E0B;padding:16px 20px;border-radius:0 8px 8px 0;margin:24px 0}
+.caution p{margin:0;color:#78350F;font-size:0.92rem}
+.ad-placeholder{border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--muted);font-size:0.72rem;margin:28px 0}
+.rel-block{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.rel-block h4{font-size:0.8rem;font-weight:700;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px}
+.rel-links{display:flex;flex-wrap:wrap;gap:8px}
+.rel-link{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--slate);text-decoration:none;font-weight:500}
+.rel-link:hover{border-color:var(--mint);color:var(--mint)}
+
+/* ── MODALS ── */
+.modal-bg{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,15,30,0.55);align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--white);border-radius:14px;max-width:600px;width:92%;max-height:82vh;overflow-y:auto;padding:36px;box-shadow:0 20px 60px rgba(10,15,30,0.2)}
+.modal-close{float:right;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted)}
+.modal-box h2{font-family:var(--f-head);color:var(--ink);margin-bottom:18px;font-size:1.4rem}
+.modal-box p,.modal-box li{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:10px}
+.modal-box ul{padding-left:18px}
+.modal-box a{color:var(--sky)}
+
+/* ── COOKIE ── */
+#cookie{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--ink);color:rgba(255,255,255,0.8);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#cookie p{font-size:0.82rem;max-width:660px}
+#cookie a{color:var(--mint)}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0}
+.cbtn-ok{background:var(--mint);color:var(--ink);border:none;font-family:var(--f-body);font-weight:700;font-size:0.82rem;padding:9px 20px;border-radius:7px;cursor:pointer}
+.cbtn-no{background:none;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.2);font-family:var(--f-body);font-size:0.82rem;padding:9px 20px;border-radius:7px;cursor:pointer}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,0.5);padding:56px 32px 28px}
+.footer-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.f-brand-name{font-family:var(--f-head);font-size:1.1rem;color:var(--white);margin-bottom:10px;display:block}
+.f-brand-desc{font-size:0.82rem;line-height:1.65}
+.f-col h5{color:rgba(255,255,255,0.9);font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px}
+.f-col ul{list-style:none}
+.f-col li{margin-bottom:10px}
+.f-col a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:0.82rem;transition:color 0.15s}
+.f-col a:hover{color:var(--mint)}
+.f-bottom{max-width:1140px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;font-size:0.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-right{display:none}
+  .mag-grid .art-a,.mag-grid .art-b,.mag-grid .art-c,.mag-grid .art-sm{grid-column:span 12}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-inner>div:first-child{grid-column:span 2}
+  .nav-menu,.nav-search-wrap{display:none}
+  .burger{display:flex}
+}
+@media(max-width:480px){
+  .footer-inner{grid-template-columns:1fr}
+  .footer-inner>div:first-child{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE -->
+<div id="cookie">
+  <p>Usamos cookies propias y de terceros (Google AdSense/Analytics) para mejorar tu experiencia. Consulta nuestra <a href="#" onclick="openM('privacidad')">Privacidad</a> y <a href="#" onclick="openM('cookies')">Cookies</a>.</p>
+  <div class="cookie-btns">
+    <button class="cbtn-ok" onclick="okCookie()">Aceptar</button>
+    <button class="cbtn-no" onclick="noCookie()">Solo necesarias</button>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div class="modal-bg" id="m-privacidad">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('privacidad')">✕</button>
+    <h2>Política de Privacidad</h2>
+    <p><strong>Responsable:</strong> Juan Pablo Sanchez Chavez — Plaza Empresa Finanzas Básicas<br><strong>Correo:</strong> plazaempresafinanzasbasicas@gmail.com</p>
+    <p>Este sitio no solicita datos personales mediante formularios. La información que recopilamos es exclusivamente técnica (cookies de sesión y analíticas).</p>
+    <p><strong>Publicidad:</strong> Usamos Google AdSense. Google puede usar cookies para personalizar anuncios. Desactívalas en <a href="https://www.google.com/settings/ads" target="_blank">google.com/settings/ads</a>.</p>
+    <p>Tienes derecho a acceder, rectificar y eliminar tus datos escribiéndonos al correo indicado.</p>
+  </div>
+</div>
+<div class="modal-bg" id="m-cookies">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('cookies')">✕</button>
+    <h2>Política de Cookies</h2>
+    <ul>
+      <li><strong>Técnicas:</strong> imprescindibles para el funcionamiento del sitio.</li>
+      <li><strong>Analíticas:</strong> Google Analytics para medir tráfico de forma anónima.</li>
+      <li><strong>Publicitarias:</strong> Google AdSense para mostrar anuncios relevantes.</li>
+    </ul>
+    <p>Puedes gestionar tus preferencias desde el banner. Más info: <a href="https://policies.google.com/technologies/ads" target="_blank">Política de Google</a>.</p>
+  </div>
+</div>
+<div class="modal-bg" id="m-legal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('legal')">✕</button>
+    <h2>Aviso Legal</h2>
+    <p><strong>Titular:</strong> Juan Pablo Sanchez Chavez · <strong>Proyecto:</strong> Plaza Empresa Finanzas Básicas · <strong>País:</strong> Venezuela</p>
+    <p>Todo el contenido publicado es de carácter educativo e informativo. No constituye asesoramiento financiero, bancario ni legal. Consulta a un profesional certificado antes de tomar decisiones económicas importantes.</p>
+    <p><strong>Política editorial:</strong> Los artículos son elaborados por el equipo editorial con base en fuentes públicas verificables. No publicamos contenido patrocinado sin señalarlo explícitamente.</p>
+  </div>
+</div>
+<div class="modal-bg" id="m-sobre">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('sobre')">✕</button>
+    <h2>Sobre Nosotros</h2>
+    <p><strong>Plaza Empresa Finanzas Básicas</strong> nació de una convicción simple: el conocimiento bancario y financiero no debería ser un privilegio reservado para quienes tienen acceso a educación formal en economía.</p>
+    <p>Creado por <strong>Juan Pablo Sanchez Chavez</strong>, este proyecto busca explicar el sistema financiero en el lenguaje de todos los días, con ejemplos concretos del contexto venezolano y latinoamericano.</p>
+    <p>No somos un banco ni una entidad financiera. Somos un equipo editorial comprometido con la educación financiera práctica y accesible.</p>
+    <p>📧 plazaempresafinanzasbasicas@gmail.com</p>
+  </div>
+</div>
+<div class="modal-bg" id="m-contacto">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeM('contacto')">✕</button>
+    <h2>Contacto</h2>
+    <p>¿Tienes una duda, sugerencia o propuesta de tema? Escríbenos directamente.</p>
+    <p>📧 <strong><a href="mailto:plazaempresafinanzasbasicas@gmail.com">plazaempresafinanzasbasicas@gmail.com</a></strong></p>
+    <p>Respondemos en un plazo de 24 a 48 horas hábiles. No prestamos asesoría financiera personalizada.</p>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">Guías financieras gratuitas para jóvenes — <span>Venezuela y América Latina</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="goHome()">
+      <div class="logo-mark">₿</div>
+      <div class="logo-text">Plaza Empresa Finanzas Básicas<small>Tu guía financiera desde cero</small></div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#" onclick="filter('all')">Inicio</a></li>
+      <li><a href="#" onclick="filter('cuentas')">Cuentas</a></li>
+      <li><a href="#" onclick="filter('tarjetas')">Tarjetas</a></li>
+      <li><a href="#" onclick="filter('credito')">Crédito</a></li>
+      <li><a href="#" onclick="filter('seguridad')">Seguridad</a></li>
+      <li><a href="#" onclick="filter('pagos')">Pagos</a></li>
+      <li><a href="#" onclick="filter('conceptos')">Conceptos</a></li>
+      <li><a href="#" onclick="openM('sobre')">Nosotros</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-search-wrap">
+        <span style="color:var(--muted);font-size:0.9rem">⌕</span>
+        <input type="search" placeholder="Buscar guías..." oninput="search(this.value)" id="sq">
+      </div>
+      <button class="burger" onclick="toggleNav()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-kicker">Educación bancaria básica</div>
+        <h1>El sistema bancario,<br><i>explicado para ti.</i></h1>
+        <p class="hero-desc">Guías claras y honestas sobre cuentas, tarjetas, crédito, fraudes y pagos digitales. Sin jerga innecesaria, sin complicaciones.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#guias">Ver todas las guías</a>
+          <a class="btn-ghost" href="#" onclick="openM('sobre')">Quiénes somos →</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card-stack" id="hero-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+
+  <!-- ARTICLES -->
+  <div class="articles-wrap" id="guias">
+    <div class="section-head">
+      <h2>Guías y artículos</h2>
+      <span style="font-size:0.8rem;color:var(--muted)" id="count-label">10 artículos</span>
+    </div>
+    <div class="filter-row" id="filter-row"></div>
+    <div class="mag-grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- READER -->
+<div id="reader">
+  <div class="reader-bar">
+    <button class="back-btn" onclick="closeReader()">← Volver</button>
+    <span id="reader-crumb" style="font-size:0.77rem;color:var(--muted)"></span>
+  </div>
+  <div class="reader-body" id="reader-body"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span class="f-brand-name">Plaza Empresa Finanzas Básicas</span>
+      <p class="f-brand-desc">Educación bancaria y financiera práctica para jóvenes venezolanos. Porque entender el sistema bancario es el primer paso hacia la libertad financiera.</p>
+    </div>
+    <div class="f-col">
+      <h5>Guías</h5>
+      <ul>
+        <li><a href="#" onclick="filter('cuentas')">Cuentas Bancarias</a></li>
+        <li><a href="#" onclick="filter('tarjetas')">Tarjetas</a></li>
+        <li><a href="#" onclick="filter('credito')">Historial Crediticio</a></li>
+        <li><a href="#" onclick="filter('seguridad')">Seguridad Financiera</a></li>
+        <li><a href="#" onclick="filter('pagos')">Pagos Digitales</a></li>
+        <li><a href="#" onclick="filter('conceptos')">Conceptos Básicos</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#" onclick="openM('sobre')">Sobre Nosotros</a></li>
+        <li><a href="#" onclick="openM('contacto')">Contacto</a></li>
+        <li><a href="#" onclick="openM('privacidad')">Política de Privacidad</a></li>
+        <li><a href="#" onclick="openM('cookies')">Política de Cookies</a></li>
+        <li><a href="#" onclick="openM('legal')">Aviso Legal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 Plaza Empresa Finanzas Básicas. Todos los derechos reservados.</span>
+    <span>Contenido educativo — no es asesoramiento financiero.</span>
+  </div>
+</footer>
+
+<script>
+const ARTICLES = [
+  {id:1,cat:'cuentas',label:'Cuentas Bancarias',cls:'c-cuentas',icon:'🏦',bg:'#EBF4FF',size:'a',
+   title:'Cuenta corriente vs cuenta de ahorro: cuál necesitas y por qué',
+   summary:'Dos cuentas, dos propósitos completamente distintos. Entender la diferencia te evita costos innecesarios y te ayuda a organizar mejor tu dinero.',
+   rel:[2,7,5],
+   body:`
+<span class="reader-cat c-cuentas">Cuentas Bancarias</span>
+<h1>Cuenta corriente vs cuenta de ahorro: cuál necesitas y por qué</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 8 min de lectura</p>
+<div class="body">
+<p>Cuando vas a abrir tu primera cuenta bancaria, la pregunta inevitable es: ¿corriente o ahorro? La respuesta importa porque cada tipo tiene reglas, costos y propósitos diferentes. Elegir mal puede costarte comisiones o limitarte cuando más necesitas mover el dinero.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>La cuenta corriente: diseñada para moverse</h2>
+<p>La cuenta corriente existe para el dinero que necesitas usar constantemente. Está pensada para recibir tu sueldo, pagar servicios, hacer transferencias frecuentes y usar el cajero automático sin restricciones de cantidad de retiros mensuales.</p>
+<p>Sus características principales son acceso ilimitado, tarjeta de débito vinculada, posibilidad de domiciliar pagos recurrentes y, en algunos bancos, acceso a chequera. En Venezuela, la mayoría de los bancos ofrecen cuentas corrientes tanto en bolívares como en divisas.</p>
+<h2>La cuenta de ahorro: diseñada para quedarse quieta</h2>
+<p>La cuenta de ahorro está pensada para dinero que no vas a tocar en el corto plazo. Puede tener restricciones en el número de retiros mensuales permitidos. A cambio, en algunos sistemas bancarios genera un pequeño rendimiento sobre el saldo —aunque en la práctica venezolana ese rendimiento suele ser mínimo frente a la inflación.</p>
+<p>Su verdadero valor no está en el rendimiento sino en la separación psicológica: el dinero que guardas en una cuenta de ahorro separada de tu cuenta del día a día tiende a gastarse mucho menos.</p>
+<div class="note"><p>💡 <strong>Estrategia recomendada:</strong> Usa una cuenta corriente para tu flujo diario de ingresos y gastos. Abre una cuenta de ahorro separada específicamente para tu fondo de emergencia. La distancia física entre ambas reduce la tentación de usar los ahorros para gastos corrientes.</p></div>
+<h2>Las comisiones que debes revisar antes de elegir</h2>
+<p>Antes de abrir cualquier cuenta bancaria, revisa el tarifario oficial del banco para estos conceptos: comisión mensual de mantenimiento (algunos bancos la cobran si no cumples un saldo mínimo), costo de transferencias interbancarias, cargo por uso de cajeros de otras redes, y penalización por caer bajo el saldo mínimo requerido.</p>
+<h2>¿Y si quiero las dos?</h2>
+<p>La combinación ideal para la mayoría de los jóvenes venezolanos es exactamente esa: una cuenta corriente para el movimiento diario y una cuenta de ahorro para las metas financieras. No necesitas tener ambas en el mismo banco: a veces tiene sentido tener la corriente en el banco con mejor app digital y la de ahorro en otro que ofrezca mejores condiciones.</p>
+<h2>Conclusión</h2>
+<p>La cuenta corriente es para el dinero que trabaja todos los días. La cuenta de ahorro es para el dinero que necesita descansar y crecer. Las dos tienen lugar en una vida financiera organizada, pero empezar por la corriente suele ser el paso más práctico si estás iniciando tu vida bancaria.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:2,cat:'tarjetas',label:'Tarjetas',cls:'c-tarjetas',icon:'💳',bg:'#FFFBEB',size:'b',
+   title:'Cómo leer tu estado de cuenta de tarjeta de crédito sin perderte',
+   summary:'El estado de cuenta tiene más información de la que parece. Saber leerlo te protege de intereses inesperados y cargos que no reconoces.',
+   rel:[3,8,1],
+   body:`
+<span class="reader-cat c-tarjetas">Tarjetas</span>
+<h1>Cómo leer tu estado de cuenta de tarjeta de crédito sin perderte</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 8 min de lectura</p>
+<div class="body">
+<p>El estado de cuenta de una tarjeta de crédito llega cada mes y la mayoría de las personas solo mira el total a pagar. Ese es un error que puede costarte caro. El estado de cuenta contiene información crítica que, si sabes leerla, te permite controlar tu crédito con precisión y evitar sorpresas.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Los datos que no puedes ignorar</h2>
+<p><strong>Fecha de corte:</strong> el día en que el banco cerró el período y sumó todos tus consumos. Todo lo que compraste entre el corte anterior y este aparece en este estado de cuenta.</p>
+<p><strong>Fecha límite de pago:</strong> el último día para pagar sin que se generen intereses sobre el saldo. Generalmente cae entre 15 y 21 días después de la fecha de corte. Esta es la fecha más importante de todo el estado de cuenta.</p>
+<p><strong>Saldo total:</strong> la suma de todos los cargos del período. Es lo que debes pagar para no pagar intereses.</p>
+<p><strong>Pago mínimo:</strong> el monto mínimo que el banco acepta para no marcarte en mora. Pagar solo esto es legal pero muy costoso: el resto del saldo genera intereses.</p>
+<div class="caution"><p>⚠️ <strong>La trampa del pago mínimo:</strong> Si tienes un saldo de 800 dólares y solo pagas el mínimo mensual con una tasa de 24% anual, podrías tardar más de 4 años en liquidar esa deuda y terminar pagando el doble en intereses. El pago mínimo no es una estrategia financiera: es el camino más caro de todos.</p></div>
+<h2>La tasa de interés: cómo funciona realmente</h2>
+<p>El estado de cuenta muestra la tasa de interés aplicable, generalmente expresada como tasa mensual o anual. Si no pagas el total antes de la fecha límite, esa tasa se aplica sobre el saldo pendiente. Los intereses se calculan diariamente sobre el saldo que quedó sin pagar.</p>
+<h2>Los cargos que debes verificar cargo por cargo</h2>
+<p>Revisa cada transacción listada en el estado de cuenta. Si ves algún cargo que no reconoces, repórtalo al banco de inmediato. Los fraudes con tarjeta a veces empiezan con cargos pequeños para probar si el tarjetahabiente los detecta.</p>
+<h2>Cargos adicionales a vigilar</h2>
+<p>Además de tus consumos, el estado puede incluir: cuota anual de la tarjeta (si aplica), cargos por disposición de efectivo (los retiros en cajero con tarjeta de crédito tienen costo adicional e interés desde el primer día), y comisiones por pagos tardíos si algún mes no pagaste a tiempo.</p>
+<h2>Conclusión</h2>
+<p>Leer tu estado de cuenta completo cada mes —no solo el total— es un hábito que puede ahorrarte dinero real y protegerte de fraudes. Tarda menos de cinco minutos y es la base de un uso inteligente del crédito.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:3,cat:'credito',label:'Historial Crediticio',cls:'c-credito',icon:'📊',bg:'#ECFDF5',size:'c',
+   title:'5 acciones concretas para mejorar tu score crediticio este año',
+   summary:'El score no mejora solo. Hay acciones específicas que lo suben y errores que lo dañan. Conocerlas marca la diferencia.',
+   rel:[2,8,6],
+   body:`
+<span class="reader-cat c-credito">Historial Crediticio</span>
+<h1>5 acciones concretas para mejorar tu score crediticio este año</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 7 min de lectura</p>
+<div class="body">
+<p>El score crediticio no es un número mágico que sube solo. Es el resultado de comportamientos financieros específicos registrados durante meses o años. La buena noticia es que hay acciones concretas que puedes tomar ahora mismo para empezar a mejorar tu puntuación de forma consistente.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>1. Paga siempre antes de la fecha límite</h2>
+<p>El historial de pagos representa el componente más pesado del score en la mayoría de los modelos crediticios, aproximadamente el 35%. Un solo pago con mora significativa puede bajar tu puntuación de forma notable y esa marca puede permanecer en tu historial durante años. Configura pagos automáticos o recordatorios para nunca olvidar una fecha de pago.</p>
+<h2>2. Reduce el porcentaje de utilización de tu crédito</h2>
+<p>Si tu tarjeta tiene un límite de 1.000 dólares y debes 800, tu utilización es del 80%, lo que daña el score aunque pagues a tiempo. Los sistemas de scoring valoran positivamente mantener la utilización por debajo del 30% del límite disponible. Si puedes, haz pagos parciales antes de la fecha de corte para bajar ese porcentaje.</p>
+<div class="note"><p>💡 Si tienes varias tarjetas, el porcentaje de utilización se calcula sobre el total de límites combinados. Distribuir el uso entre varias tarjetas puede ayudar a mantener un porcentaje bajo en cada una.</p></div>
+<h2>3. No canceles tarjetas antiguas sin razón</h2>
+<p>La antigüedad del historial crediticio es un factor positivo. Una tarjeta que llevas 5 años usando responsablemente muestra un track record largo. Si la cancelas, pierdes esa antigüedad. Mantén abiertas las tarjetas más antiguas aunque las uses poco, siempre que no tengan costos que no justifiques.</p>
+<h2>4. Evita solicitar muchos productos de crédito en poco tiempo</h2>
+<p>Cada solicitud de crédito genera una "consulta dura" en tu historial. Varias consultas en pocos meses pueden indicar a los bancos que estás en una situación de necesidad financiera urgente, lo que baja el score. Espaciar las solicitudes de crédito reduce este impacto.</p>
+<h2>5. Revisa tu historial y reporta errores</h2>
+<p>Los errores en el historial crediticio son más comunes de lo que parece: deudas ya pagadas que aparecen activas, moras que no son tuyas, información desactualizada. Solicita periódicamente tu reporte crediticio y si encuentras errores, inicia el proceso de corrección con la institución correspondiente.</p>
+<h2>Conclusión</h2>
+<p>Mejorar el score crediticio es un proceso gradual que requiere consistencia, no soluciones rápidas. Las cinco acciones de este artículo, aplicadas de forma sostenida, producen resultados visibles en 6 a 12 meses. Empieza por la primera: pagar a tiempo es la base de todo lo demás.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:4,cat:'seguridad',label:'Seguridad Financiera',cls:'c-seguridad',icon:'🛡️',bg:'#FEF2F2',size:'sm',
+   title:'Las 4 señales de que estás siendo víctima de un fraude bancario',
+   summary:'Los fraudes financieros dejan señales. Reconocerlas a tiempo puede salvarte de perder todo el dinero en tu cuenta.',
+   rel:[9,5,1],
+   body:`
+<span class="reader-cat c-seguridad">Seguridad Financiera</span>
+<h1>Las 4 señales de que estás siendo víctima de un fraude bancario</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 7 min de lectura</p>
+<div class="body">
+<p>Los fraudes bancarios no siempre son obvios. A veces empiezan con pequeños movimientos que parecen errores o coincidencias. Reconocer las señales de alerta a tiempo puede marcar la diferencia entre detener el fraude a tiempo o perder el acceso total a tu dinero.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Señal 1: Cargos pequeños que no reconoces</h2>
+<p>Los estafadores frecuentemente hacen primero un cargo mínimo para verificar que la tarjeta o cuenta está activa y que el titular no la monitorea de cerca. Si ves uno o dos cobros pequeños que no recuerdas haber hecho —incluso de un bolívar o unos centavos de dólar— no los ignores. Repórtalos inmediatamente a tu banco.</p>
+<h2>Señal 2: Notificaciones de acceso desde dispositivos o ubicaciones desconocidas</h2>
+<p>Si tu banco envía alertas de inicio de sesión y recibes una de un dispositivo que no reconoces o desde una ubicación donde no estás, tu cuenta puede estar comprometida. Cambia tu contraseña inmediatamente y contacta al banco.</p>
+<div class="caution"><p>⚠️ Si recibes un mensaje de tu banco diciendo que alguien intentó acceder a tu cuenta, y segundos después recibes una llamada de alguien que "es del banco" pidiendo tu clave para "protegerte", eso es el fraude mismo. Cuelga y llama al número oficial del banco.</p></div>
+<h2>Señal 3: Tu tarjeta es rechazada sin razón aparente</h2>
+<p>Si tu tarjeta es rechazada en un pago que debería funcionar y tienes saldo disponible, puede significar que alguien ya agotó tu crédito o saldo, o que el banco bloqueó la tarjeta al detectar actividad sospechosa. Contacta al banco de inmediato para verificar.</p>
+<h2>Señal 4: Recibes estados de cuenta o confirmaciones de operaciones que no hiciste</h2>
+<p>Si te llegan confirmaciones de transferencias, compras o cambios de contraseña que tú no realizaste, es una emergencia financiera. Actúa en este orden: llama al banco para bloquear la cuenta, cambia contraseñas de todos tus servicios financieros, y denuncia ante las autoridades.</p>
+<h2>Qué hacer en las primeras horas después de detectar un fraude</h2>
+<p>El tiempo es crítico. Bloquea todas tus tarjetas y cuentas, cambia contraseñas, guarda evidencia de todo lo que puedas (capturas, números, fechas) y reporta tanto al banco como a las autoridades competentes. Cuanto más rápido actúes, mayores son las posibilidades de recuperar los fondos.</p>
+<h2>Conclusión</h2>
+<p>La vigilancia activa de tus cuentas —revisar movimientos frecuentemente, activar alertas de tu banco— es la defensa más efectiva contra el fraude. Los fraudes que se detectan en las primeras horas son mucho más fáciles de resolver que los que se descubren semanas después.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:5,cat:'pagos',label:'Pagos Digitales',cls:'c-pagos',icon:'📲',bg:'#F5F3FF',size:'sm',
+   title:'Pago móvil en Venezuela: guía completa para activarlo y usarlo',
+   summary:'El pago móvil es el sistema de pagos más utilizado en Venezuela. Si aún no lo tienes activo, este artículo te explica exactamente cómo hacerlo.',
+   rel:[1,4,10],
+   body:`
+<span class="reader-cat c-pagos">Pagos Digitales</span>
+<h1>Pago móvil en Venezuela: guía completa para activarlo y usarlo</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 7 min de lectura</p>
+<div class="body">
+<p>El pago móvil se convirtió en el método de pago más común en Venezuela, en gran parte por la escasez de efectivo y la adopción masiva de teléfonos inteligentes. Si aún no tienes el pago móvil activo en tu banco, estás perdiendo el acceso a la forma de pagar más rápida y conveniente del país.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Qué es exactamente el pago móvil?</h2>
+<p>El pago móvil es un sistema interbancario venezolano que permite hacer transferencias usando solo el número de teléfono y la cédula del destinatario, sin necesidad de conocer el número de cuenta completo. Funciona entre todos los bancos del sistema nacional que tienen el servicio habilitado.</p>
+<h2>Cómo activarlo en tu banco</h2>
+<p>El proceso varía ligeramente según el banco, pero los pasos generales son entrar a la app o banca en línea de tu banco, buscar la opción "Pago Móvil" o "Afiliación Pago Móvil", ingresar tu número de teléfono, seleccionar la cuenta que deseas vincular, y confirmar con el código que llega a tu teléfono. Una vez activo, tu número de teléfono se convierte en tu identificador de pago.</p>
+<div class="note"><p>💡 <strong>Importante:</strong> Solo puedes tener un número de teléfono asociado al pago móvil por banco. Si cambias de número telefónico, debes actualizar la afiliación en cada banco donde la tengas activa.</p></div>
+<h2>Cómo hacer un pago móvil paso a paso</h2>
+<p>Para enviar dinero a alguien: entra a tu app bancaria, selecciona "Pago Móvil" o "Transferencia por Pago Móvil", ingresa el número de teléfono del destinatario, selecciona su banco, ingresa su cédula, escribe el monto y el concepto, y confirma. El destinatario recibe el dinero en segundos.</p>
+<h2>Para recibir pagos móviles</h2>
+<p>Solo necesitas dar a quien te va a pagar tu número de teléfono, tu banco y tu cédula. No necesitas dar el número de cuenta completo, lo que lo hace más seguro para transacciones con personas que no conoces bien.</p>
+<h2>Límites y consideraciones</h2>
+<p>Los bancos establecen límites diarios y mensuales para operaciones de pago móvil. Estos límites varían según el banco y el tipo de cuenta. Si necesitas hacer pagos grandes, verifica los límites de tu banco y considera usar una transferencia bancaria tradicional para montos que superen esos límites.</p>
+<h2>Conclusión</h2>
+<p>El pago móvil es una herramienta imprescindible en la vida financiera venezolana actual. Activarlo tarda menos de 10 minutos y te abre el acceso al sistema de pagos más rápido y extendido del país. Si aún no lo tienes, el momento de hacerlo es ahora.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:6,cat:'conceptos',label:'Conceptos Básicos',cls:'c-conceptos',icon:'📖',bg:'#ECFEFF',size:'sm',
+   title:'Inflación y poder adquisitivo: cómo afectan tu dinero cada día',
+   summary:'La inflación no es solo un titular de noticias. Es una fuerza que reduce el valor real de tu dinero todos los días. Entenderla te ayuda a protegerte.',
+   rel:[10,3,1],
+   body:`
+<span class="reader-cat c-conceptos">Conceptos Básicos</span>
+<h1>Inflación y poder adquisitivo: cómo afectan tu dinero cada día</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 8 min de lectura</p>
+<div class="body">
+<p>La inflación es probablemente el concepto económico con más impacto directo en la vida cotidiana de los venezolanos, pero también uno de los menos entendidos. No es un fenómeno abstracto: afecta el precio del pan, el valor de tu sueldo y el poder de tus ahorros. Entenderla te permite tomar mejores decisiones financieras.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Qué es la inflación en términos simples?</h2>
+<p>La inflación es el aumento generalizado y continuo del nivel de precios en una economía. Cuando hay inflación, con la misma cantidad de dinero puedes comprar menos productos que antes. Si el año pasado un kilo de harina costaba 5 bolívares y hoy cuesta 7, eso es inflación: el precio subió un 40%.</p>
+<h2>¿Y el poder adquisitivo?</h2>
+<p>El poder adquisitivo es la cantidad de bienes y servicios que puedes comprar con una cantidad determinada de dinero. La inflación erosiona el poder adquisitivo: si tu sueldo no sube al mismo ritmo que los precios, cada mes puedes comprar menos con el mismo ingreso.</p>
+<div class="note"><p>💡 <strong>Ejemplo real:</strong> Si tienes 100 dólares ahorrados y la inflación es del 10% anual, al cabo de un año esos 100 dólares nominalmente siguen siendo 100, pero solo compran lo que antes compraban 90 dólares. La inflación funciona como un impuesto silencioso sobre los ahorros estáticos.</p></div>
+<h2>Por qué Venezuela ha experimentado inflaciones tan altas</h2>
+<p>La hiperinflación venezolana de los últimos años fue resultado de múltiples factores: emisión masiva de dinero sin respaldo productivo, caída de la producción nacional, sanciones económicas y distorsiones del mercado cambiario. En esos períodos, los precios llegaron a doblar o triplicarse en cuestión de semanas.</p>
+<h2>Cómo proteger tus ahorros de la inflación</h2>
+<p>La respuesta clásica es no guardar dinero en efectivo durante períodos largos cuando hay inflación alta. En la práctica venezolana esto se ha traducido en mantener ahorros en divisas más estables como el dólar, diversificar entre diferentes tipos de activos, y evitar dejar saldos grandes sin movimiento en cuentas que no generan rendimiento real.</p>
+<h2>Inflación y deudas: el lado positivo poco conocido</h2>
+<p>Si tienes deudas a tasa fija, la inflación puede trabajar a tu favor: devuelves el mismo monto nominal en bolívares, pero esos bolívares valen menos en términos reales que cuando pediste el préstamo. Sin embargo, este efecto solo aplica cuando la tasa de interés de la deuda es menor que la tasa de inflación.</p>
+<h2>Conclusión</h2>
+<p>La inflación es invisible pero omnipresente. No la puedes controlar, pero sí puedes tomar decisiones que mitiguen su impacto: mantener el menor efectivo posible en monedas que se devalúan, diversificar tus ahorros y entender que el dinero guardado bajo el colchón pierde valor cada día que pasa.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:7,cat:'cuentas',label:'Cuentas Bancarias',cls:'c-cuentas',icon:'⚡',bg:'#EBF4FF',size:'sm',
+   title:'Banca en línea: todo lo que puedes hacer sin salir de casa',
+   summary:'La mayoría de los usuarios usa el 20% de lo que ofrece su banco digital. Aquí están las funciones que probablemente no sabías que tenías.',
+   rel:[1,5,4],
+   body:`
+<span class="reader-cat c-cuentas">Cuentas Bancarias</span>
+<h1>Banca en línea: todo lo que puedes hacer sin salir de casa</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 7 min de lectura</p>
+<div class="body">
+<p>La banca en línea transformó la relación entre las personas y sus bancos. Lo que antes requería una visita a una sucursal, hacer fila y esperar, hoy se resuelve desde el teléfono en segundos. Sin embargo, la mayoría de los usuarios solo usa una fracción de lo que sus bancos digitales ofrecen.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Operaciones básicas que ya debes estar usando</h2>
+<p>Consulta de saldos y movimientos en tiempo real, transferencias entre cuentas propias y a terceros, pago de servicios (electricidad, teléfono, internet), y pago móvil. Estas son las funciones más utilizadas y el punto de partida para cualquier usuario de banca digital.</p>
+<h2>Funciones que quizás no estás aprovechando</h2>
+<p><strong>Programación de pagos automáticos:</strong> puedes configurar que ciertos pagos recurrentes (alquiler, cuota de préstamo, servicios) se debiten automáticamente en una fecha específica. Elimina el riesgo de olvidar una fecha de pago y los cargos por mora asociados.</p>
+<p><strong>Solicitud de productos en línea:</strong> muchos bancos permiten solicitar tarjetas de crédito, préstamos personales y otros productos directamente desde la app, sin visitar una sucursal.</p>
+<p><strong>Bloqueo y desbloqueo de tarjetas:</strong> si pierdes temporalmente tu tarjeta o notas algo sospechoso, puedes bloquearla desde la app en segundos y desbloquearla cuando la encuentres, sin necesidad de cancelarla definitivamente.</p>
+<div class="note"><p>💡 <strong>Activa esto hoy:</strong> Las notificaciones push para cada movimiento de tu cuenta son la herramienta de control financiero más poderosa que ofrece la banca digital. Cada vez que sale o entra dinero recibes una alerta. Es gratuito y te da visibilidad total sobre tu dinero en tiempo real.</p></div>
+<h2>Seguridad en la banca en línea</h2>
+<p>Accede siempre desde la app oficial de tu banco (descargada de la tienda oficial). Nunca ingreses tus datos bancarios desde un enlace recibido por correo o WhatsApp. No uses redes WiFi públicas para operaciones bancarias. Activa el reconocimiento facial o huella dactilar si tu banco lo ofrece.</p>
+<h2>Conclusión</h2>
+<p>La banca en línea bien utilizada reduce el tiempo que dedicas a gestiones bancarias, elimina desplazamientos innecesarios y te da un control más preciso sobre tu dinero. Dedica 20 minutos a explorar todas las opciones de la app de tu banco: probablemente descubrirás funciones que te cambiarán la forma de manejar tus finanzas.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:8,cat:'tarjetas',label:'Tarjetas',cls:'c-tarjetas',icon:'🔢',bg:'#FFFBEB',size:'sm',
+   title:'¿Qué es el PIN de tu tarjeta y cómo protegerlo?',
+   summary:'El PIN es la última línea de defensa de tu tarjeta. Cuatro dígitos que protegen todo tu dinero. Aquí están las reglas para mantenerlo seguro.',
+   rel:[2,4,9],
+   body:`
+<span class="reader-cat c-tarjetas">Tarjetas</span>
+<h1>¿Qué es el PIN de tu tarjeta y cómo protegerlo?</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 6 min de lectura</p>
+<div class="body">
+<p>El PIN (Número de Identificación Personal) de tu tarjeta bancaria es la contraseña de cuatro dígitos que autoriza las operaciones en cajeros y terminales de punto de venta. Es simple pero crítico: quien tenga tu tarjeta y tu PIN puede acceder a todo tu dinero. Por eso su protección es fundamental.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>Qué hace que un PIN sea seguro</h2>
+<p>Un PIN seguro no es una fecha de nacimiento, no es un número repetido (1111, 2222), no es una secuencia obvia (1234, 0000), y no es la última parte de tu número de cédula o teléfono. Estas combinaciones son las primeras que prueban los estafadores cuando consiguen una tarjeta.</p>
+<p>Un buen PIN es una combinación que solo tiene significado para ti, basada en algo que recuerdas fácilmente pero que nadie puede asociar contigo. Nunca lo escribas en papel y nunca lo guardes en tu teléfono.</p>
+<h2>Cómo proteger tu PIN en el cajero</h2>
+<p>Cubre siempre el teclado con la mano libre mientras ingresas tu PIN, aunque estés solo. Los skimmers (dispositivos de robo de datos) frecuentemente incluyen una cámara pequeña que graba el teclado. La mano cubriéndolo anula esa amenaza. Verifica que no haya dispositivos extraños sobrepuestos en el lector de tarjetas del cajero antes de introducir tu tarjeta.</p>
+<div class="caution"><p>⚠️ <strong>Nunca hagas esto:</strong> No le digas tu PIN a nadie, ni al banco (el banco nunca te lo pedirá), ni a familiares, ni a compañeros de trabajo. Si alguien lo conoce y usa tu tarjeta, puede ser muy difícil demostrar que no fuiste tú quien realizó la operación.</p></div>
+<h2>¿Cada cuánto debes cambiar el PIN?</h2>
+<p>No hay una regla fija, pero debes cambiar tu PIN inmediatamente si sospechas que alguien lo vio mientras lo ingresabas, si perdiste la tarjeta aunque sea temporalmente, o si te enteras de que hubo una brecha de seguridad en tu banco. La mayoría de los bancos permiten cambiar el PIN desde la app o en cualquier cajero de la red.</p>
+<h2>Conclusión</h2>
+<p>El PIN es un mecanismo de seguridad simple pero muy efectivo si se protege correctamente. Cuatro dígitos memorizados y nunca compartidos son la barrera que separa tu dinero de quien intente robarlo físicamente. Trátalo con la misma seriedad que tratas las llaves de tu casa.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:9,cat:'seguridad',label:'Seguridad Financiera',cls:'c-seguridad',icon:'🔐',bg:'#FEF2F2',size:'sm',
+   title:'Autenticación de dos factores: qué es y por qué activarla en tu banco',
+   summary:'Una contraseña ya no es suficiente. La autenticación de dos factores es la capa extra de seguridad que puede salvar tu cuenta bancaria.',
+   rel:[4,8,7],
+   body:`
+<span class="reader-cat c-seguridad">Seguridad Financiera</span>
+<h1>Autenticación de dos factores: qué es y por qué activarla en tu banco</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 6 min de lectura</p>
+<div class="body">
+<p>Imagina que alguien roba tu contraseña bancaria. Sin autenticación de dos factores, eso es suficiente para que accedan a tu cuenta y muevan tu dinero. Con la autenticación de dos factores activada, la contraseña robada no sirve de nada sin un segundo elemento que solo tú tienes. Es una de las medidas de seguridad más efectivas que existen.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Cómo funciona exactamente?</h2>
+<p>La autenticación de dos factores (2FA) funciona añadiendo un segundo paso al proceso de inicio de sesión. Primero ingresas tu usuario y contraseña (algo que sabes). Luego, el sistema te pide un segundo elemento: un código temporal que llega a tu teléfono por SMS, que se genera en una app autenticadora, o que produces con un token físico (algo que tienes).</p>
+<p>Incluso si un hacker tiene tu contraseña, sin ese segundo elemento no puede completar el acceso. Y ese código temporal cambia cada 30-60 segundos o es de un solo uso.</p>
+<h2>Tipos de segundo factor que ofrecen los bancos</h2>
+<p><strong>SMS al teléfono registrado:</strong> el método más común. El banco envía un código de 6 dígitos a tu número al intentar hacer login o confirmar operaciones. Es cómodo pero tiene la vulnerabilidad del SIM swapping (cuando alguien duplica tu SIM).</p>
+<p><strong>Token físico:</strong> un dispositivo pequeño que genera códigos temporales. Algunos bancos lo ofrecen para cuentas con altos movimientos.</p>
+<p><strong>App autenticadora:</strong> aplicaciones que generan códigos sin necesidad de recibir SMS. Más segura que el SMS porque no depende de la red telefónica.</p>
+<div class="note"><p>💡 Si tu banco ofrece 2FA y no lo tienes activado, hazlo ahora. Entra a la configuración de seguridad de tu app bancaria y busca la opción de "verificación en dos pasos" o "autenticación de dos factores". Tarda menos de cinco minutos activarlo.</p></div>
+<h2>Conclusión</h2>
+<p>La autenticación de dos factores es la diferencia entre una cuenta bancaria que depende de una sola contraseña y una que requiere dos elementos para ser accedida. Es gratis, está disponible en la mayoría de los bancos y puede protegerte de las consecuencias de una contraseña robada. Activarla hoy es una de las mejores decisiones financieras que puedes tomar.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`},
+
+  {id:10,cat:'conceptos',label:'Conceptos Básicos',cls:'c-conceptos',icon:'💹',bg:'#ECFEFF',size:'sm',
+   title:'Remesas en Venezuela: cómo funcionan y cómo recibirlas con menos comisiones',
+   summary:'Millones de venezolanos reciben remesas del exterior. Entender cómo funciona el sistema puede significar recibir más dinero cada mes.',
+   rel:[6,5,1],
+   body:`
+<span class="reader-cat c-conceptos">Conceptos Básicos</span>
+<h1>Remesas en Venezuela: cómo funcionan y cómo recibirlas con menos comisiones</h1>
+<p class="reader-meta">Por Juan Pablo Sanchez Chavez · Plaza Empresa Finanzas Básicas · 8 min de lectura</p>
+<div class="body">
+<p>Las remesas —el dinero que los venezolanos en el exterior envían a sus familias— se convirtieron en una fuente de ingreso fundamental para millones de hogares en el país. Sin embargo, las comisiones y los tipos de cambio aplicados pueden reducir significativamente el monto que llega al destinatario. Entender cómo funciona el sistema te ayuda a recibir más por cada envío.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+<h2>¿Qué son las remesas?</h2>
+<p>Las remesas son transferencias de dinero que personas que viven en un país envían a personas en otro país, generalmente familiares. En el contexto venezolano, la mayoría de las remesas llegan desde Colombia, España, Perú, Chile, Estados Unidos y otros países donde hay comunidades venezolanas importantes.</p>
+<h2>Cómo llega el dinero: los principales canales</h2>
+<p><strong>Transferencias bancarias internacionales (SWIFT):</strong> el método más formal. El banco del emisor transfiere directamente al banco del receptor. Suele tener comisiones altas y puede tardar varios días hábiles.</p>
+<p><strong>Plataformas especializadas en remesas:</strong> servicios como Western Union, MoneyGram o Remitly permiten enviar dinero de forma más rápida y a veces con menores comisiones que los bancos tradicionales.</p>
+<p><strong>Zelle:</strong> muy utilizado en Venezuela para recibir dinero desde Estados Unidos. Requiere que el emisor tenga una cuenta bancaria estadounidense con Zelle habilitado. La transferencia es prácticamente instantánea.</p>
+<p><strong>Criptomonedas:</strong> plataformas como Binance o similares permiten enviar criptomonedas que luego se convierten en bolívares o dólares en Venezuela.</p>
+<div class="note"><p>💡 <strong>Antes de elegir el canal:</strong> Compara no solo la comisión cobrada sino también el tipo de cambio aplicado. Una plataforma con comisión baja puede aplicar un tipo de cambio desfavorable que resulta más caro en total que otra con comisión más alta pero mejor tasa.</p></div>
+<h2>Cómo calcular el costo real de una remesa</h2>
+<p>El costo real no es solo la comisión declarada. Debes calcular cuántos bolívares o dólares recibe el destinatario por cada dólar o euro enviado, considerando tanto la comisión como el tipo de cambio aplicado. Compara ese resultado entre diferentes plataformas antes de elegir dónde enviar.</p>
+<h2>Declaración y aspectos legales</h2>
+<p>Las remesas recibidas en Venezuela no están exentas de consideraciones fiscales. Es importante conocer los límites y requisitos establecidos por la legislación venezolana vigente respecto al ingreso de divisas, y en caso de recibir montos altos de forma regular, consultar con un asesor para asegurarse de cumplir con las obligaciones correspondientes.</p>
+<h2>Conclusión</h2>
+<p>Las remesas son un pilar financiero para millones de familias venezolanas. Elegir bien el canal de envío, comparar tipos de cambio y entender los costos reales puede significar recibir entre un 5% y un 15% más de dinero en cada transferencia. En remesas frecuentes, esa diferencia se acumula de forma significativa a lo largo del año.</p>
+<div class="ad-placeholder"><!-- HUECO ANUNCIO ADSENSE (insertar más tarde) --></div>
+</div>`}
+];
+
+const CATS = ['all','cuentas','tarjetas','credito','seguridad','pagos','conceptos'];
+const CAT_LABELS = {all:'Todos',cuentas:'Cuentas',tarjetas:'Tarjetas',credito:'Crédito',seguridad:'Seguridad',pagos:'Pagos',conceptos:'Conceptos'};
+let currentFilter = 'all';
+
+// Build filters
+const fr = document.getElementById('filter-row');
+CATS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'ftag' + (c==='all'?' on':'');
+  b.textContent = CAT_LABELS[c];
+  b.onclick = () => filter(c);
+  fr.appendChild(b);
+});
+
+// Hero cards
+const heroCards = ARTICLES.slice(0,5);
+const hc = document.getElementById('hero-cards');
+heroCards.forEach(a => {
+  hc.innerHTML += `<div class="hcard" onclick="openReader(${a.id})">
+    <div class="hcard-icon ${a.cls}">${a.icon}</div>
+    <div class="hcard-text"><strong>${a.title.substring(0,48)}${a.title.length>48?'…':''}</strong><span>${a.label}</span></div>
+    <span class="hcard-arrow">›</span>
+  </div>`;
+});
+
+// Ticker
+const tickerItems = ['Cuentas bancarias','Tarjetas de crédito','Historial crediticio','Pagos digitales','Seguridad financiera','Tasa de cambio','Remesas','PIN y contraseñas','Pago móvil','Banca en línea'];
+const ti = document.getElementById('ticker-inner');
+[...tickerItems,...tickerItems].forEach(t => {
+  ti.innerHTML += `<span class="ticker-item"><em>●</em> ${t}</span>`;
+});
+
+function getSizes(list) {
+  const sizes = [];
+  let i=0;
+  while(i<list.length){
+    if(i===0){sizes.push('art-a');i++}
+    else if(i===1){sizes.push('art-b');i++}
+    else if(i===2){sizes.push('art-c');i++}
+    else{sizes.push('art-sm');i++}
+  }
+  return sizes;
+}
+
+function renderGrid(list) {
+  const g = document.getElementById('grid');
+  const sizes = getSizes(list);
+  document.getElementById('count-label').textContent = list.length + (list.length===1?' artículo':' artículos');
+  g.innerHTML = list.map((a,i) => {
+    const sz = sizes[i];
+    const thumbH = sz==='art-a'?'tall':sz==='art-b'?'mid':'short';
+    return `<div class="mag-grid ${sz}">
+      <div class="art-tile ${sz}" onclick="openReader(${a.id})">
+        <div class="art-thumb ${thumbH}" style="background:${a.bg}">${a.icon}</div>
+        <div class="art-body">
+          <span class="art-cat ${a.cls}">${a.label}</span>
+          <h3>${a.title}</h3>
+          <p>${a.summary}</p>
+          <span class="art-read">Leer guía →</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderGrid(ARTICLES);
+
+function filter(cat, scrollTo=true) {
+  currentFilter = cat;
+  document.querySelectorAll('.ftag').forEach((b,i) => b.classList.toggle('on', CATS[i]===cat));
+  const list = cat==='all' ? ARTICLES : ARTICLES.filter(a=>a.cat===cat);
+  renderGrid(list);
+  if(scrollTo) document.getElementById('guias').scrollIntoView({behavior:'smooth'});
+}
+
+function search(q) {
+  if(!q.trim()){renderGrid(ARTICLES);return}
+  const lq=q.toLowerCase();
+  renderGrid(ARTICLES.filter(a=>a.title.toLowerCase().includes(lq)||a.summary.toLowerCase().includes(lq)||a.label.toLowerCase().includes(lq)));
+}
+
+function openReader(id) {
+  const a = ARTICLES.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('reader-crumb').textContent = a.label;
+  const rel = a.rel.map(rid=>ARTICLES.find(x=>x.id===rid)).filter(Boolean)
+    .map(r=>`<a class="rel-link" href="#" onclick="openReader(${r.id});return false;">→ ${r.title}</a>`).join('');
+  document.getElementById('reader-body').innerHTML = a.body + `<div class="rel-block"><h4>También te puede interesar</h4><div class="rel-links">${rel}</div></div>`;
+  const rd = document.getElementById('reader');
+  rd.style.display='block'; rd.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closeReader() {
+  document.getElementById('reader').style.display='none';
+  document.body.style.overflow='';
+}
+
+function goHome() { closeReader(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function openM(n){document.getElementById('m-'+n).classList.add('open')}
+function closeM(n){document.getElementById('m-'+n).classList.remove('open')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+
+function okCookie(){localStorage.setItem('ck','y');document.getElementById('cookie').style.display='none'}
+function noCookie(){localStorage.setItem('ck','n');document.getElementById('cookie').style.display='none'}
+if(localStorage.getItem('ck'))document.getElementById('cookie').style.display='none';
+
+function toggleNav(){
+  const m=document.querySelector('.nav-menu');
+  const show=m.style.display==='flex';
+  m.style.cssText=show?'':'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:white;padding:16px 24px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,0.1);border-bottom:1px solid #E8EAF0';
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeReader();document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open'))}
+});
+</script>
+</body>
+</html>
